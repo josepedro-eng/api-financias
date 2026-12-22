@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finanças | Controle financeiro pessoal</title>
+    <meta name="description" content="Controle suas receitas e despesas por categoria e acompanhe o saldo do mês.">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/app.css?v=1">
+</head>
+<body>
+
+    <!-- LOGIN E CADASTRO -->
+    <main id="tela-entrar" class="tela-entrar" hidden>
+        <section class="cartao-entrar">
+            <div class="marca-grande">
+                <span class="logo">F</span>
+                <div>
+                    <h1>Finanças</h1>
+                    <p>Seu dinheiro organizado, mês a mês.</p>
+                </div>
+            </div>
+
+            <div class="abas-entrar" role="tablist">
+                <button type="button" class="aba-entrar ativa" data-modo="login" role="tab">Entrar</button>
+                <button type="button" class="aba-entrar" data-modo="cadastro" role="tab">Criar conta</button>
+            </div>
+
+            <form id="form-entrar" class="formulario" novalidate>
+                <label id="campo-nome" hidden>Nome
+                    <input type="text" id="nome" maxlength="80" autocomplete="name">
+                </label>
+                <label>E-mail
+                    <input type="email" id="email" maxlength="120" autocomplete="email" required>
+                </label>
+                <label>Senha
+                    <input type="password" id="senha" maxlength="72" autocomplete="current-password" required>
+                    <small id="dica-senha" class="dica" hidden>Mínimo de 6 caracteres.</small>
+                </label>
+                <p id="erro-entrar" class="mensagem-erro" role="alert" hidden></p>
+                <button type="submit" id="botao-entrar" class="botao botao-principal">Entrar</button>
+            </form>
+
+            <p class="rodape-entrar">
+                API REST em Java com Spring Boot ·
+                <a href="swagger-ui.html" target="_blank" rel="noopener">Ver documentação</a>
+            </p>
+        </section>
+    </main>
+
+    <!-- APLICAÇÃO -->
+    <div id="tela-app" hidden>
+        <header class="topo">
+            <div class="container topo-conteudo">
+                <div class="marca">
+                    <span class="logo">F</span>
+                    <strong>Finanças</strong>
+                </div>
+                <nav class="abas" role="tablist">
+                    <button type="button" class="aba ativa" data-aba="painel" role="tab">Visão geral</button>
+                    <button type="button" class="aba" data-aba="categorias" role="tab">Categorias</button>
+                </nav>
+                <div class="usuario">
+                    <span id="nome-usuario"></span>
+                    <button type="button" id="sair" class="botao-link">Sair</button>
+                </div>
+            </div>
+        </header>
+
+        <main class="container">
+            <!-- VISÃO GERAL -->
+            <section id="aba-painel">
+                <div class="barra-mes">
+                    <button type="button" id="mes-anterior" class="botao-icone" aria-label="Mês anterior">‹</button>
+                    <h2 id="titulo-mes">Dezembro de 2026</h2>
+                    <button type="button" id="mes-seguinte" class="botao-icone" aria-label="Próximo mês">›</button>
+                    <button type="button" id="novo-lancamento" class="botao botao-principal">+ Novo lançamento</button>
+                </div>
+
+                <div class="cartoes-resumo">
+                    <article class="cartao-valor receita">
+                        <span>Receitas</span>
+                        <strong id="total-receitas">R$ 0,00</strong>
+                    </article>
+                    <article class="cartao-valor despesa">
+                        <span>Despesas</span>
+                        <strong id="total-despesas">R$ 0,00</strong>
+                    </article>
+                    <article class="cartao-valor saldo" id="cartao-saldo">
+                        <span>Saldo do mês</span>
+                        <strong id="saldo">R$ 0,00</strong>
+                    </article>
+                </div>
+
+                <div class="grade-painel">
+                    <section class="bloco">
+                        <h3>Despesas por categoria</h3>
+                        <div id="grafico" class="grafico"></div>
+                    </section>
+
+                    <section class="bloco">
+                        <div class="bloco-topo">
+                            <h3>Lançamentos <small id="qtd-lancamentos"></small></h3>
+                            <div class="filtros" role="group" aria-label="Filtrar lançamentos">
+                                <button type="button" class="chip ativo" data-filtro="">Todos</button>
+                                <button type="button" class="chip" data-filtro="RECEITA">Receitas</button>
+                                <button type="button" class="chip" data-filtro="DESPESA">Despesas</button>
+                            </div>
+                        </div>
+                        <ul id="lista-lancamentos" class="lista-lancamentos"></ul>
+                    </section>
+                </div>
+            </section>
+
+            <!-- CATEGORIAS -->
+            <section id="aba-categorias" hidden>
+                <div class="bloco">
+                    <h3>Nova categoria</h3>
+                    <form id="form-categoria" class="linha-form">
+                        <input type="text" id="nova-categoria" maxlength="40" placeholder="Nome da categoria" required>
+                        <select id="tipo-categoria" aria-label="Tipo">
+                            <option value="DESPESA">Despesa</option>
+                            <option value="RECEITA">Receita</option>
+                        </select>
+                        <button type="submit" class="botao botao-principal">Adicionar</button>
+                    </form>
+                    <p id="erro-categoria" class="mensagem-erro" role="alert" hidden></p>
+                </div>
+
+                <div class="grade-categorias">
+                    <section class="bloco">
+                        <h3 class="titulo-receita">Receitas</h3>
+                        <ul id="categorias-receita" class="lista-categorias"></ul>
+                    </section>
+                    <section class="bloco">
+                        <h3 class="titulo-despesa">Despesas</h3>
+                        <ul id="categorias-despesa" class="lista-categorias"></ul>
+                    </section>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- MODAL DE LANÇAMENTO -->
+    <div id="fundo" class="fundo" hidden></div>
+    <section id="modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="titulo-modal" hidden>
+        <div class="modal-topo">
+            <h2 id="titulo-modal">Novo lançamento</h2>
+            <button type="button" id="fechar-modal" class="botao-icone" aria-label="Fechar">✕</button>
+        </div>
+        <form id="form-lancamento" class="formulario" novalidate>
+            <div class="seletor-tipo" role="group" aria-label="Tipo">
+                <button type="button" class="tipo despesa ativo" data-tipo="DESPESA">Despesa</button>
+                <button type="button" class="tipo receita" data-tipo="RECEITA">Receita</button>
+            </div>
+            <label>Descrição
+                <input type="text" id="descricao" maxlength="100" placeholder="Ex.: Mercado" required>
+            </label>
+            <div class="duas-colunas">
+                <label>Valor (R$)
+                    <input type="number" id="valor" min="0.01" step="0.01" inputmode="decimal" placeholder="0,00" required>
+                </label>
+                <label>Data
+                    <input type="date" id="data" required>
+                </label>
+            </div>
+            <label>Categoria
+                <select id="categoria" required></select>
+            </label>
+            <p id="erro-lancamento" class="mensagem-erro" role="alert" hidden></p>
+            <div class="botoes-modal">
+                <button type="button" id="excluir-lancamento" class="botao botao-perigo" hidden>Excluir</button>
+                <button type="submit" id="salvar-lancamento" class="botao botao-principal">Salvar</button>
+            </div>
+        </form>
+    </section>
+
+    <div id="toast" class="toast" role="status" hidden></div>
+
+    <script src="js/app.js?v=1"></script>
+</body>
+</html>

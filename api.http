@@ -1,0 +1,49 @@
+### Requisições de exemplo (extensão REST Client do VS Code: clique em "Send Request")
+
+@base = http://localhost:8080
+
+### 1. Criar conta
+POST {{base}}/api/auth/cadastro
+Content-Type: application/json
+
+{
+  "nome": "José Pedro",
+  "email": "jose@exemplo.com",
+  "senha": "123456"
+}
+
+### 2. Entrar (copie o token da resposta para a linha @token abaixo)
+POST {{base}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "jose@exemplo.com",
+  "senha": "123456"
+}
+
+###
+@token = COLE_O_TOKEN_AQUI
+
+### 3. Listar categorias
+GET {{base}}/api/categorias
+Authorization: Bearer {{token}}
+
+### 4. Criar lançamento (troque o categoriaId por um da lista acima)
+POST {{base}}/api/transacoes
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "descricao": "Mercado",
+  "valor": 150.75,
+  "data": "2026-12-22",
+  "categoriaId": 4
+}
+
+### 5. Lançamentos do mês
+GET {{base}}/api/transacoes?ano=2026&mes=12
+Authorization: Bearer {{token}}
+
+### 6. Resumo do mês
+GET {{base}}/api/resumo?ano=2026&mes=12
+Authorization: Bearer {{token}}
